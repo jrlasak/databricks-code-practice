@@ -2,7 +2,7 @@
 # COMMAND ----------
 # MAGIC %md
 # MAGIC ### Setup: Change Data Feed (CDF)
-# MAGIC Creates one table per exercise in `db_code.change_data_feed` (CDF on for every table except `cdf_ex1_orders`) and applies the INSERT, UPDATE, DELETE and MERGE each exercise reads back.
+# MAGIC Creates the exercise tables in `db_code.change_data_feed` and applies the INSERT, UPDATE, DELETE and MERGE each exercise reads back. CDF is on for every table whose changes you read. For `cdf_ex1_orders` it is off, and you turn it on.
 # MAGIC
 # MAGIC The exercise notebook runs it for you with `%run`.
 
@@ -21,9 +21,8 @@ for t in ["cdf_ex1_orders", "cdf_ex2_orders", "cdf_ex3_orders", "cdf_ex4_orders"
           "cdf_ex6_source", "cdf_ex6_target", "cdf_ex7_orders", "cdf_ex7_source"]:
     spark.sql(f"DROP TABLE IF EXISTS {CATALOG}.{SCHEMA}.{t}")
 
-# Drop the output tables your answers create (and the leftover cdf_ex7_changes), so an unsolved exercise fails its check on every rerun
-for t in ["cdf_ex2_changes", "cdf_ex3_changes", "cdf_ex4_changes", "cdf_ex5_inserts", "cdf_ex7_counts",
-          "cdf_ex7_changes"]:
+# Drop the output tables your answers create, so an unsolved exercise fails its check on every rerun
+for t in ["cdf_ex2_changes", "cdf_ex3_changes", "cdf_ex4_changes", "cdf_ex5_inserts", "cdf_ex7_counts"]:
     spark.sql(f"DROP TABLE IF EXISTS {CATALOG}.{SCHEMA}.{t}")
 
 # Exercise 1: table without CDF (you enable it)

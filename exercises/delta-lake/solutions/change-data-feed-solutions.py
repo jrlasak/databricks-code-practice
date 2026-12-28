@@ -122,10 +122,11 @@ spark.sql(f"""
 # MAGIC **Hints**:
 # MAGIC 1. Read CDF from source, exclude `update_preimage` rows (old values, not needed)
 # MAGIC 2. Give every WHEN clause its own `_change_type` condition, the NOT MATCHED one included
-# MAGIC 3. The three clauses: `WHEN MATCHED AND s._change_type = 'delete' THEN DELETE`, `WHEN MATCHED AND s._change_type = 'update_postimage' THEN UPDATE SET ...`, `WHEN NOT MATCHED AND s._change_type != 'delete' THEN INSERT ...`. Without the `!= 'delete'` test on the insert clause, a `delete` row for a key the target lacks would be inserted as a live row.
+# MAGIC 3. The three clauses: `WHEN MATCHED AND s._change_type = 'delete' THEN DELETE`, `WHEN MATCHED AND s._change_type != 'delete' THEN UPDATE SET ...`, `WHEN NOT MATCHED AND s._change_type != 'delete' THEN INSERT ...`. Without the `!= 'delete'` test on the insert clause, a `delete` row for a key the target lacks would be inserted as a live row.
 # MAGIC
 # MAGIC **Common mistakes**:
 # MAGIC - Letting `update_preimage` rows reach a `WHEN MATCHED` clause they satisfy, such as an unconditional `WHEN MATCHED THEN UPDATE`: the preimage and the postimage of ORD-001 both match one target row, and the MERGE fails with `DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE`. Filter them out in the `USING` subquery.
+# MAGIC - Updating only on `_change_type = 'update_postimage'`: when you keep only the latest change per key, an order that was deleted and inserted again arrives as an `insert` while the target still has its key. No clause fires, and the target keeps the old row with no error.
 # MAGIC - Not handling all three change types (missing deletes or updates)
 # MAGIC - Using INSERT instead of MERGE (doesn't handle updates or deletes)
 
@@ -140,7 +141,7 @@ spark.sql(f"""
     ) s
     ON t.order_id = s.order_id
     WHEN MATCHED AND s._change_type = 'delete' THEN DELETE
-    WHEN MATCHED AND s._change_type = 'update_postimage' THEN UPDATE SET
+    WHEN MATCHED AND s._change_type != 'delete' THEN UPDATE SET
         customer_id = s.customer_id, product_id = s.product_id, amount = s.amount,
         status = s.status, order_date = s.order_date, updated_at = s.updated_at
     WHEN NOT MATCHED AND s._change_type != 'delete' THEN INSERT (order_id, customer_id, product_id, amount, status, order_date, updated_at)
