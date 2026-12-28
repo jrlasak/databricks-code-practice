@@ -1,5 +1,8 @@
 # Databricks notebook source
-# COMMAND ----------
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # MERGE Operations
 # MAGIC **Topic**: Delta Lake | **Exercises**: 9 | **Total Time**: ~95 min
@@ -34,6 +37,7 @@
 # MAGIC %run ./setup/merge-operations-setup
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC **Setup complete.** Every exercise table is in `db_code.merge_operations`. Write your output tables there too, by full name (for example `db_code.merge_operations.merge_ex1_target`). In Python cells, the variables `CATALOG` and `SCHEMA` hold `db_code` and `merge_operations`. The base tables (`orders`, `customers`) are in `db_code.delta_lake`.
 # MAGIC
@@ -51,6 +55,7 @@
 # MAGIC - Exercise 9: `merge_ex9_target` (5 orders), `merge_ex9_source` (2 orders with an extra `discount_pct` column)
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 1: Basic Upsert
 # MAGIC **Difficulty**: Easy | **Time**: ~5 min
@@ -72,10 +77,17 @@
 # COMMAND ----------
 
 # EXERCISE_KEY: merge_ex1
-# TODO: Write your MERGE INTO statement
+CATALOG = "db_code"
+SCHEMA = "merge_operations"
+BASE_SCHEMA = "delta_lake"
 
-# Your code here
-
+spark.sql(f"""
+    MERGE INTO {CATALOG}.{SCHEMA}.merge_ex1_target t
+    USING {CATALOG}.{SCHEMA}.merge_ex1_source s
+    ON t.order_id = s.order_id
+    WHEN MATCHED THEN UPDATE SET *
+    WHEN NOT MATCHED THEN INSERT *
+""")
 
 # COMMAND ----------
 
@@ -91,6 +103,7 @@ assert result.filter("order_id = 'ORD-001'").select("status").collect()[0][0] ==
 print("Exercise 1 passed!")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 2: Insert-Only Merge
 # MAGIC **Difficulty**: Easy | **Time**: ~5 min
@@ -112,10 +125,12 @@ print("Exercise 1 passed!")
 # COMMAND ----------
 
 # EXERCISE_KEY: merge_ex2
-# TODO: Write your MERGE INTO statement
-
-# Your code here
-
+spark.sql(f"""
+    MERGE INTO {CATALOG}.{SCHEMA}.merge_ex2_target t
+    USING {CATALOG}.{SCHEMA}.merge_ex2_source s
+    ON t.order_id = s.order_id
+    WHEN NOT MATCHED THEN INSERT *
+""")
 
 # COMMAND ----------
 
@@ -132,6 +147,7 @@ assert ord001_status != "shipped", \
 print("Exercise 2 passed!")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 3: Update-Only Merge
 # MAGIC **Difficulty**: Easy | **Time**: ~5 min
@@ -153,10 +169,12 @@ print("Exercise 2 passed!")
 # COMMAND ----------
 
 # EXERCISE_KEY: merge_ex3
-# TODO: Write your MERGE INTO statement
-
-# Your code here
-
+spark.sql(f"""
+    MERGE INTO {CATALOG}.{SCHEMA}.merge_ex3_target t
+    USING {CATALOG}.{SCHEMA}.merge_ex3_source s
+    ON t.order_id = s.order_id
+    WHEN MATCHED THEN UPDATE SET *
+""")
 
 # COMMAND ----------
 
@@ -173,6 +191,7 @@ assert result.filter("order_id = 'ORD-004'").select("status").collect()[0][0] !=
 print("Exercise 3 passed!")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 4: Deduplicate Before Merge
 # MAGIC **Difficulty**: Medium | **Time**: ~10 min
@@ -197,10 +216,32 @@ print("Exercise 3 passed!")
 # COMMAND ----------
 
 # EXERCISE_KEY: merge_ex4
-# TODO: Dedup the source, then MERGE
+# Approach 1: Temp view with QUALIFY
+spark.sql(f"""
+    CREATE OR REPLACE TEMP VIEW merge_ex4_deduped AS
+    SELECT * FROM {CATALOG}.{SCHEMA}.merge_ex4_source
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC) = 1
+""")
 
-# Your code here
+spark.sql(f"""
+    MERGE INTO {CATALOG}.{SCHEMA}.merge_ex4_target t
+    USING merge_ex4_deduped s
+    ON t.order_id = s.order_id
+    WHEN MATCHED THEN UPDATE SET *
+    WHEN NOT MATCHED THEN INSERT *
+""")
 
+# Approach 2: Subquery (also valid)
+# spark.sql(f"""
+#     MERGE INTO {CATALOG}.{SCHEMA}.merge_ex4_target t
+#     USING (
+#         SELECT * FROM {CATALOG}.{SCHEMA}.merge_ex4_source
+#         QUALIFY ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC) = 1
+#     ) s
+#     ON t.order_id = s.order_id
+#     WHEN MATCHED THEN UPDATE SET *
+#     WHEN NOT MATCHED THEN INSERT *
+# """)
 
 # COMMAND ----------
 
@@ -215,6 +256,7 @@ assert result.filter("order_id = 'ORD-101'").count() == 1, "ORD-101 should be in
 print("Exercise 4 passed!")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 5: Conditional Merge - Only Update If Newer
 # MAGIC **Difficulty**: Medium | **Time**: ~10 min
@@ -261,6 +303,7 @@ assert result.filter("order_id = 'ORD-101'").count() == 1, "ORD-101 should be in
 print("Exercise 5 passed!")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 6: MERGE with DELETE Clause
 # MAGIC **Difficulty**: Medium | **Time**: ~10 min
@@ -302,6 +345,7 @@ assert result.filter("order_id = 'ORD-101'").count() == 1, "ORD-101 should be in
 print("Exercise 6 passed!")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 7: Multi-Condition MERGE
 # MAGIC **Difficulty**: Hard | **Time**: ~15 min
@@ -350,6 +394,7 @@ assert result.filter("order_id = 'ORD-102'").count() == 1, "ORD-102 should be in
 print("Exercise 7 passed!")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 8: SCD Type 2 with MERGE
 # MAGIC **Difficulty**: Hard | **Time**: ~20 min
@@ -426,6 +471,7 @@ print("Exercise 8 passed!")
 print("Idempotency: run your answer cell once more, then this cell. The same assertions must pass.")
 
 # COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Exercise 9: MERGE with Schema Evolution
 # MAGIC **Difficulty**: Hard | **Time**: ~15 min
