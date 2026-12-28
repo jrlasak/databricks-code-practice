@@ -236,21 +236,27 @@ print("Exercise 5 passed!")
 # MAGIC ## Exercise 6: Propagate Changes to Downstream Table
 # MAGIC **Difficulty**: Hard | **Time**: ~20 min
 # MAGIC
-# MAGIC The target table is a copy of the source's initial state (v0) and is now out of sync.
-# MAGIC The source went through: UPDATE ORD-001 (v1), DELETE ORD-005 (v2), INSERT ORD-101 (v3).
-# MAGIC Use CDF to propagate all changes to the target.
+# MAGIC Now put the changes to work. The target table is a copy of the source at v0, and the source has moved on since:
+# MAGIC UPDATE ORD-001 (v1), DELETE ORD-005 (v2), INSERT ORD-101 (v3).
+# MAGIC Use CDF to apply all three changes to the target.
 # MAGIC
-# MAGIC **Source** (`cdf_ex6_source`): CDF enabled, 5 rows at v0, then 3 changes (v1-v3). Currently 5 rows.
+# MAGIC **Source** (`cdf_ex6_source`): CDF enabled. Currently 5 rows: one was deleted and one inserted.
 # MAGIC
-# MAGIC **Target** (`cdf_ex6_target`): copy of source v0 (5 original rows, stale).
+# MAGIC **Target** (`cdf_ex6_target`): the 5 original rows.
 # MAGIC
-# MAGIC **Expected Output**: `cdf_ex6_target` matches `cdf_ex6_source` current state:
+# MAGIC **Expected Output**: `cdf_ex6_target` has the same rows as `cdf_ex6_source` now:
 # MAGIC 5 rows, ORD-001 updated (amount=120.00), ORD-005 deleted, ORD-101 inserted.
 # MAGIC
 # MAGIC **Requirements**:
-# MAGIC 1. Read CDF from source (versions 1 through current)
-# MAGIC 2. Exclude `update_preimage` rows (they're the old values, not needed for sync)
-# MAGIC 3. MERGE the changes into `cdf_ex6_target` on `order_id`: a `delete` row deletes the matching target row, an `update_postimage` row updates it, and a row whose key the target does not have is inserted unless it is a `delete`. Write only the seven order columns into the target: the CDF columns `_change_type`, `_commit_version` and `_commit_timestamp` are for the MERGE logic and do not belong in `cdf_ex6_target`. (Here each `order_id` changes once; in production, also keep only the latest `_commit_version` per key before the MERGE.)
+# MAGIC 1. Read the changes from `cdf_ex6_source`, from version 1 through current
+# MAGIC 2. Leave out the `update_preimage` rows: they hold the old values, which the target doesn't need
+# MAGIC 3. MERGE the changes into `cdf_ex6_target` on `order_id`:
+# MAGIC    - The key matches and the change is a `delete`: delete the target row
+# MAGIC    - The key matches and the change is not a `delete`: update the target row
+# MAGIC    - The key is not in the target and the change is not a `delete`: insert the row
+# MAGIC 4. Write only the seven order columns. `_change_type`, `_commit_version` and `_commit_timestamp` do not belong in `cdf_ex6_target`
+# MAGIC
+# MAGIC Each `order_id` changes only once here. In production, also keep only the latest `_commit_version` per key before the MERGE.
 
 # COMMAND ----------
 
@@ -278,6 +284,8 @@ assert target.filter("order_id = 'ORD-005'").count() == 0, \
     "ORD-005 should be deleted"
 assert target.filter("order_id = 'ORD-101'").count() == 1, \
     "ORD-101 should be inserted"
+assert target.exceptAll(source.select(target.columns)).count() == 0, \
+    "Some rows in cdf_ex6_target differ from the source: check that the MERGE writes all seven order columns"
 
 print("Exercise 6 passed!")
 
