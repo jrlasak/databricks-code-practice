@@ -13,6 +13,14 @@ Same structure you'd ship in production - just scoped so you can finish it in an
 | [DE Associate Certification Prep](de-associate-cert-prep/) | Production-grade pipeline drilling the core topics of the Databricks Data Engineer Associate cert. | Auto Loader, COPY INTO, Medallion, SCD2, Jobs, Unity Catalog |
 | [PySpark Developer Cert Prep](pyspark-cert-zenith/) | E-commerce analytics pipeline covering six of the seven Spark Developer Associate exam sections. | DataFrame API, Structured Streaming, Data Skew, Performance Tuning |
 
+## Mystery labs
+
+You don't build a pipeline here. You find out why its numbers are wrong. The folder looks a little different too: start with the lab's `README.md`, and open the solution notebook last.
+
+| Lab | The Case | Focus |
+|---|---|---|
+| [The Revenue Drop](mystery-revenue-drop/) | Revenue on the dashboard is down 40%, every job that feeds it succeeded, and Sales presents at 10:00. Find out what broke, prove it with queries and test your repair on a copy. | Table history, joins, comparing affected and unaffected orders, `MERGE` |
+
 ## Folder layout
 
 Each lab is self-contained:
@@ -30,6 +38,7 @@ Each lab is self-contained:
 - **Comfortable with batch, new to streaming?** [Apparel Lakeflow](apparel-streaming/), then [Fintech Monitoring](fintech-monitoring/).
 - **Preparing for the DE Associate cert?** [DE Associate Cert Prep](de-associate-cert-prep/).
 - **Preparing for the Spark Developer Associate cert?** [PySpark Cert Zenith](pyspark-cert-zenith/).
+- **Want to practice debugging?** [The Revenue Drop](mystery-revenue-drop/).
 - **New to Databricks entirely?** [DE Associate Cert Prep](de-associate-cert-prep/) - broadest fundamentals.
 
 ## How to run

@@ -2,7 +2,7 @@
 
 ### Get fluent in Databricks by typing, not watching.
 
-**148 exercises, 4 production-grade pipeline labs, and 2 deep-dives. All on Databricks Free Edition.**
+**148 exercises, 4 production-grade pipeline labs, a mystery lab, and 2 deep-dives. All on Databricks Free Edition.**
 
 Clone once, import into Databricks, pick a folder. Exercises fail loud until your code is right; labs ship with synthetic data so you build production-style pipelines, not toy ones.
 
@@ -25,6 +25,7 @@ Fluency comes from reps, not reading. Three structured paths:
 
 - **`exercises/`** - focused reps on a single concept. LeetCode-style, 5-20 min each.
 - **`pipeline-labs/`** - end-to-end medallion pipelines on a business scenario. 2-3 hours each.
+  - New: a mystery lab. Find out why the numbers are wrong, from the data alone. About 2.5 hours.
 - **`deep-dives/`** - go deep on a single topic, hands-on, end to end. 1-3 hours each.
 
 |               | Exercises                                  | Pipeline Labs                                                    | Deep-Dives                                              |
@@ -52,7 +53,7 @@ Fluency comes from reps, not reading. Three structured paths:
 
 <!-- TOPICS-END -->
 
-More exercise topics coming - next up: Unity Catalog, Performance, and Lakeflow Spark Declarative Pipelines (formerly DLT).
+More exercise topics are coming.
 
 ### Pipeline Labs (`pipeline-labs/`)
 
@@ -64,6 +65,14 @@ Multi-notebook, end-to-end medallion pipelines with a business scenario. Each ru
 | [Fintech Transaction Monitoring](pipeline-labs/fintech-monitoring/)      | Real-time fraud-monitoring pipeline for a payment processor handling 500K+ transactions/day.         | Structured Streaming, Rescued Data, Watermarked Dedup, Stream-Static Joins, Liquid Clustering |
 | [DE Associate Certification Prep](pipeline-labs/de-associate-cert-prep/) | Production-grade pipeline drilling the core topics of the Databricks Data Engineer Associate cert. | Auto Loader, COPY INTO, Medallion, SCD2, Jobs, Unity Catalog                                  |
 | [PySpark Developer Cert Prep](pipeline-labs/pyspark-cert-zenith/)        | E-commerce analytics pipeline covering six of the seven Spark Developer Associate exam sections.           | DataFrame API, Structured Streaming, Data Skew, Performance Tuning                            |
+
+### Mystery Labs (`pipeline-labs/`)
+
+Something went wrong in a company's tables, and you find out what. You get an incident report, the tables, a few checkpoints, and hints when you are stuck. The queries are yours.
+
+| Lab | The Case | Focus |
+| --- | -------- | ----- |
+| [The Revenue Drop](pipeline-labs/mystery-revenue-drop/) | Revenue on the dashboard is down 40%, every job that feeds it succeeded, and Sales presents at 10:00. Find out what broke, prove it with queries and test your repair on a copy. | Table history, joins, comparing affected and unaffected orders, `MERGE` |
 
 ### Deep-Dives (`deep-dives/`)
 
@@ -89,6 +98,7 @@ Everything runs on Free Edition: serverless compute, Unity Catalog, Delta Lake. 
 - **Comfortable with batch, new to streaming?** Start with [Streaming exercises](exercises/streaming/) for atomic concept drills, then [Apparel Lakeflow](pipeline-labs/apparel-streaming/) and [Fintech Monitoring](pipeline-labs/fintech-monitoring/) for end-to-end pipelines.
 - **Preparing for a cert?** [DE Associate](pipeline-labs/de-associate-cert-prep/) or [Spark Developer Associate](pipeline-labs/pyspark-cert-zenith/).
 - **Already shipping pipelines, want to go deeper on performance?** [Delta Optimization Techniques](deep-dives/optimization-techniques/).
+- **Want to practice debugging production data?** [The Revenue Drop](pipeline-labs/mystery-revenue-drop/) - revenue is down 40%, and every job behind the dashboard succeeded.
 - **Want to ship natural-language analytics (Genie / AI/BI)?** [Build a Genie Agent](deep-dives/genie-sales-analytics/) - connect Genie to a star schema, benchmark its answers against ground-truth SQL, embed it in a dashboard.
 
 ## Stay in the Loop
@@ -97,6 +107,7 @@ New exercises and labs ship regularly. Follow on [LinkedIn](https://www.linkedin
 
 ## Changelog
 
+- **29 December 2026** - New mystery lab: [The Revenue Drop](pipeline-labs/mystery-revenue-drop/) - revenue on the dashboard is down 40%, and every job that feeds it succeeded.
 - **3 June 2026** - New deep-dive: [Build a Genie Space](deep-dives/genie-sales-analytics/) - natural-language analytics on a retail star schema, with a regression benchmark and an embedded AI/BI dashboard.
 - **2 June 2026** - New exercise topic: [Streaming](exercises/streaming/) - 45 LeetCode-style reps across 6 notebooks (Structured Streaming, watermarks, stream-static & stream-stream joins, foreachBatch, checkpointing).
 - **18 April 2026** - Consolidated into one repo: 4 pipeline labs and the first deep-dive (Delta optimization) joined the original Delta Lake + ELT exercises.
