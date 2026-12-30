@@ -4,7 +4,7 @@ LeetCode-style reps on a single Databricks concept. Short, atomic, assertion-bas
 
 ## The three-cell pattern
 
-Every exercise follows the same structure:
+The [live interview rounds](live-interview/) work differently, and their README explains how. Every other exercise follows the same structure:
 
 1. **Read** the problem description (markdown cell with requirements + expected output).
 2. **Write** your solution in the TODO cell. Your code writes to the output table named in the exercise.
@@ -33,8 +33,9 @@ Solutions live in a separate notebook under `solutions/`, so you don't peek by a
 | [Delta Lake](delta-lake/) | 6 | 51 | MERGE, time travel, schema enforcement, OPTIMIZE, liquid clustering, change data feed |
 | [ELT](elt/) | 7 | 53 | Spark SQL joins, window functions, PySpark transformations, Auto Loader, batch ingestion, medallion, complex types |
 | [Streaming](streaming/) | 6 | 44 | Structured Streaming basics, windowed aggregations & watermarks, stream-static joins, stream-stream joins, foreachBatch patterns, checkpointing & recovery |
+| [Live Interview Rounds](live-interview/) | 4 | 32 | Live coding round of a data engineer interview, write the query against the clock, answer follow-ups, explain why another team has a different number |
 
-**Total: 19 notebooks, 148 exercises.**
+**Total: 23 notebooks, 180 exercises.**
 
 More topics coming - next up: Unity Catalog, Performance, Lakeflow Spark Declarative Pipelines (formerly DLT).
 
