@@ -29,6 +29,16 @@ You get the problem, the raw files and the objectives, but no steps. Start with 
 | --- | ----------- | ----- |
 | [Safe to Run Again](challenge-rerun-safe-pipeline/) | Last night's job stopped halfway, somebody ran it again, and every account owed twice as much. Build the job so that anybody can run it again. You get four objectives and no steps, and a notebook checks your result. | Auto Loader, `COPY INTO`, `MERGE`, Delta tables |
 
+## Code review labs
+
+You get a colleague's pull request that works. You decide whether it is ready for production, and you back your review with numbers from the data.
+
+| Lab | The Pull Request | Focus |
+| --- | ---------------- | ----- |
+| [Review an Auto Loader Pull Request](codereview-autoloader-pull-request/) | The total is right to the cent, and the merge starts the nightly job. Would you approve it? Test the claims, write your review, then compare it with a senior's and score yours. | Auto Loader, checkpoint, pull request, production |
+
+Start with the lab's `README.md`, and open `99_Model_Review` last: it holds all the answers.
+
 ## Folder layout
 
 Each lab is self-contained:
@@ -47,6 +57,7 @@ Each lab is self-contained:
 - **Preparing for the DE Associate cert?** [DE Associate Cert Prep](de-associate-cert-prep/).
 - **Preparing for the Spark Developer Associate cert?** [PySpark Cert Zenith](pyspark-cert-zenith/).
 - **Want to build a pipeline without steps to follow?** [Safe to Run Again](challenge-rerun-safe-pipeline/).
+- **Want to review pipelines like a senior?** [Review an Auto Loader Pull Request](codereview-autoloader-pull-request/).
 - **Want to practice debugging?** [The Revenue Drop](mystery-revenue-drop/).
 - **New to Databricks entirely?** [DE Associate Cert Prep](de-associate-cert-prep/) - broadest fundamentals.
 
