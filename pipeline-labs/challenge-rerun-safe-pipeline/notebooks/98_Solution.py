@@ -38,7 +38,7 @@
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC **The other good answer, in SQL,** is `COPY INTO`. It keeps its list of loaded files with the table, so there is no checkpoint to look after. Create the table first, with every column. `_metadata.file_name` gives you the name of the file. In SQL, give each of the two statements a cell of its own, without the Python around it, and write the names in full.
+# MAGIC **The other good answer, in SQL,** is `COPY INTO`. It keeps its list of loaded files with the table, so there is no checkpoint to look after. Create the table first, with every column. `_metadata.file_name` gives you the name of the file. The next cell runs two statements from Python. If you use SQL cells, give each statement a cell of its own, without the Python around it, and write the names in full.
 # MAGIC
 # MAGIC A full reload with `overwrite` is just as right here. It has nothing to remember, because it replaces the table with what is in the folder. But it gets slower with every night of files. And when somebody clears old files out of the folder, the next reload drops those nights from the table too.
 
@@ -294,4 +294,4 @@
 # MAGIC
 # MAGIC **For the MERGE:** we let silver read all of bronze. We rejected a silver that takes only the rows its own run loaded. The number: after the stopped night it would hold 296,400 events instead of 416,400.
 # MAGIC
-# MAGIC **For the rebuild:** we write all of silver again every night. We rejected the MERGE that compares `sent_at`. The number: after delivery 3 the rebuild writes 416,400 rows. The MERGE would write 123,000: 120,000 new events and 3,000 corrections. At this size we accept the extra writing, because a changed rule reaches the old rows on the next run.
+# MAGIC **For the rebuild:** we write all of silver again every night. We rejected the MERGE that compares `sent_at`. The number: 416,400 rows, all of silver after delivery 3. That is small enough to write every night, and a changed rule then reaches the old rows on the next run. The MERGE would write only 123,000: 120,000 new events and 3,000 corrections.
