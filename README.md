@@ -2,7 +2,7 @@
 
 ### Get fluent in Databricks by typing, not watching.
 
-**148 exercises, 4 production-grade pipeline labs, a mystery lab, and 2 deep-dives. All on Databricks Free Edition.**
+**148 exercises, 4 production-grade pipeline labs, a mystery lab, a challenge lab, and 2 deep-dives. All on Databricks Free Edition.**
 
 Clone once, import into Databricks, pick a folder. Exercises fail loud until your code is right; labs ship with synthetic data so you build production-style pipelines, not toy ones.
 
@@ -25,7 +25,8 @@ Fluency comes from reps, not reading. Three structured paths:
 
 - **`exercises/`** - focused reps on a single concept. LeetCode-style, 5-20 min each.
 - **`pipeline-labs/`** - end-to-end medallion pipelines on a business scenario. 2-3 hours each.
-  - New: a mystery lab. Find out why the numbers are wrong, from the data alone. About 2.5 hours.
+  - A mystery lab. Find out why the numbers are wrong, from the data alone. About 2.5 hours.
+  - New: a challenge lab. You get objectives instead of steps, and a notebook that checks your pipeline. About 1.5 hours, plus an optional hour.
 - **`deep-dives/`** - go deep on a single topic, hands-on, end to end. 1-3 hours each.
 
 |               | Exercises                                  | Pipeline Labs                                                    | Deep-Dives                                              |
@@ -74,6 +75,14 @@ Something went wrong in a company's tables, and you find out what. You get an in
 | --- | -------- | ----- |
 | [The Revenue Drop](pipeline-labs/mystery-revenue-drop/) | Revenue on the dashboard is down 40%, every job that feeds it succeeded, and Sales presents at 10:00. Find out what broke, prove it with queries and test your repair on a copy. | Table history, joins, comparing affected and unaffected orders, `MERGE` |
 
+### Challenge Labs (`pipeline-labs/`)
+
+You get the problem, the raw files and the objectives. How you build it is up to you.
+
+| Lab | The Problem | Focus |
+| --- | ----------- | ----- |
+| [Safe to Run Again](pipeline-labs/challenge-rerun-safe-pipeline/) | Last night's job stopped halfway, somebody ran it again, and every account owed twice as much. Build the job so that anybody can run it again. You get four objectives and no steps, and a notebook checks your result. | Auto Loader, `COPY INTO`, `MERGE`, Delta tables |
+
 ### Deep-Dives (`deep-dives/`)
 
 Single-topic labs that go deep on one technique or capability - hands-on, end to end.
@@ -98,6 +107,7 @@ Everything runs on Free Edition: serverless compute, Unity Catalog, Delta Lake. 
 - **Comfortable with batch, new to streaming?** Start with [Streaming exercises](exercises/streaming/) for atomic concept drills, then [Apparel Lakeflow](pipeline-labs/apparel-streaming/) and [Fintech Monitoring](pipeline-labs/fintech-monitoring/) for end-to-end pipelines.
 - **Preparing for a cert?** [DE Associate](pipeline-labs/de-associate-cert-prep/) or [Spark Developer Associate](pipeline-labs/pyspark-cert-zenith/).
 - **Already shipping pipelines, want to go deeper on performance?** [Delta Optimization Techniques](deep-dives/optimization-techniques/).
+- **Want to build a pipeline without steps to follow?** [Safe to Run Again](pipeline-labs/challenge-rerun-safe-pipeline/) - a nightly job that anybody can run again.
 - **Want to practice debugging production data?** [The Revenue Drop](pipeline-labs/mystery-revenue-drop/) - revenue is down 40%, and every job behind the dashboard succeeded.
 - **Want to ship natural-language analytics (Genie / AI/BI)?** [Build a Genie Agent](deep-dives/genie-sales-analytics/) - connect Genie to a star schema, benchmark its answers against ground-truth SQL, embed it in a dashboard.
 
@@ -107,6 +117,7 @@ New exercises and labs ship regularly. Follow on [LinkedIn](https://www.linkedin
 
 ## Changelog
 
+- **30 December 2026** - New challenge lab: [Safe to Run Again](pipeline-labs/challenge-rerun-safe-pipeline/) - build a nightly job that charges nobody twice when it runs again.
 - **29 December 2026** - New mystery lab: [The Revenue Drop](pipeline-labs/mystery-revenue-drop/) - revenue on the dashboard is down 40%, and every job that feeds it succeeded.
 - **3 June 2026** - New deep-dive: [Build a Genie Space](deep-dives/genie-sales-analytics/) - natural-language analytics on a retail star schema, with a regression benchmark and an embedded AI/BI dashboard.
 - **2 June 2026** - New exercise topic: [Streaming](exercises/streaming/) - 45 LeetCode-style reps across 6 notebooks (Structured Streaming, watermarks, stream-static & stream-stream joins, foreachBatch, checkpointing).

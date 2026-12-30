@@ -21,6 +21,14 @@ You don't build a pipeline here. You find out why its numbers are wrong. The fol
 |---|---|---|
 | [The Revenue Drop](mystery-revenue-drop/) | Revenue on the dashboard is down 40%, every job that feeds it succeeded, and Sales presents at 10:00. Find out what broke, prove it with queries and test your repair on a copy. | Table history, joins, comparing affected and unaffected orders, `MERGE` |
 
+## Challenge labs
+
+You get the problem, the raw files and the objectives, but no steps. Start with the lab's `README.md`, and open `98_Solution` only when a hint did not help.
+
+| Lab | The Problem | Focus |
+| --- | ----------- | ----- |
+| [Safe to Run Again](challenge-rerun-safe-pipeline/) | Last night's job stopped halfway, somebody ran it again, and every account owed twice as much. Build the job so that anybody can run it again. You get four objectives and no steps, and a notebook checks your result. | Auto Loader, `COPY INTO`, `MERGE`, Delta tables |
+
 ## Folder layout
 
 Each lab is self-contained:
@@ -38,6 +46,7 @@ Each lab is self-contained:
 - **Comfortable with batch, new to streaming?** [Apparel Lakeflow](apparel-streaming/), then [Fintech Monitoring](fintech-monitoring/).
 - **Preparing for the DE Associate cert?** [DE Associate Cert Prep](de-associate-cert-prep/).
 - **Preparing for the Spark Developer Associate cert?** [PySpark Cert Zenith](pyspark-cert-zenith/).
+- **Want to build a pipeline without steps to follow?** [Safe to Run Again](challenge-rerun-safe-pipeline/).
 - **Want to practice debugging?** [The Revenue Drop](mystery-revenue-drop/).
 - **New to Databricks entirely?** [DE Associate Cert Prep](de-associate-cert-prep/) - broadest fundamentals.
 
